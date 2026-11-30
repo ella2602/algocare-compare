@@ -470,7 +470,7 @@ def table_page(b, rows, title_extra=""):
             f'<div class="legend">'
             + ('<span class="lg algo-pre"></span>알고케어 출시 예정 ' if any("출시 예정" in g for g in rows[0]) else '') +
             f'<span class="lg pharma"></span>{PHARMA_LABEL}'
-            f'<span class="lg-note">프레스티지 라인은 출시 전으로 가격 미정 · 시중 제품 월 환산가는 판매처 판매가 기준(구매 단위에 따라 상이)<br>제조 베스트: 식약처 2025 건강기능식품 생산실적 상위 20개사(법인 기준) / 「-」 미표기 · 미확인 / 「없음」 해당 성분 없음</span></div>{footer()}</section>')
+            f'<span class="lg-note">프레스티지 라인은 출시 전으로 가격 미정 · 시중 제품 월 환산가는 판매처 판매가 기준(구매 단위에 따라 상이)<br>「-」 미표기 · 미확인 / 「없음」 해당 성분 없음</span></div>{footer()}</section>')
 
 COVER = os.environ.get("COVER", "pills")   # dark: 오메가3·바나바 다크 연출컷 / pills: 알약 원형 배치(룩북)
 
