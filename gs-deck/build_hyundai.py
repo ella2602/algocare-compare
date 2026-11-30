@@ -335,7 +335,7 @@ PILLSPEC = {  # key: (1일 알 수, 종류, 길이 mm, 확정 여부)
 def real_pills(k):
     return _real_pills(k).replace('<div class="rp-scale"><i></i><span>0</span><span>10mm</span></div>', "")
 def _cap_fix(h):
-    return re.sub(r'<div class="vd-cap">.*?</div>', '<div class="vd-cap"><span>IMAGE</span><b>베이직 라인 보틀 이미지 · 프레스티지 제형 개발 중</b></div>', h)
+    return re.sub(r'<div class="vd-cap">.*?</div>', '', h)
 def _real_pills(k):
     return _cap_fix(__real_pills(k))
 def __real_pills(k):
