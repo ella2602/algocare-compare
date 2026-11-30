@@ -522,7 +522,7 @@ TOC_CSS = """<style>
 .toc2.arc .tc-list{left:112mm}
 .toc2.arc .tc-row{grid-template-columns:12mm 1fr 52mm}
 .toc2.arc .tc-nm{font-size:12pt}
-.toc2 .arcbox{position:absolute;left:0;top:0;bottom:11mm;width:170mm;background:linear-gradient(90deg,#efe7de 0%,#f3ede6 38%,#f9f6f2 58%,rgba(254,254,254,0) 82%);overflow:hidden}
+.toc2 .arcbox{position:absolute;left:0;top:0;bottom:11mm;width:170mm;background:linear-gradient(90deg,#e6d8cb 0%,#e9ddd1 30%,#f1e8df 50%,#f9f5f1 66%,#FEFEFE 80%);overflow:hidden}
 .toc2 .arcbox svg{position:absolute;left:0;top:0}
 .toc2 .ap{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}.toc2 .ap span{position:absolute;left:100%;margin-left:3mm;top:50%;transform:translateY(-50%)}
 .toc2 .ap img{filter:drop-shadow(0.9mm 0.35mm 0.35mm rgba(74,52,34,.42)) drop-shadow(1.8mm 0.8mm 1.4mm rgba(74,52,34,.16))}
@@ -553,10 +553,7 @@ def lineup(appendix=None):
         for i, b in enumerate(BOTTLES):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
             pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png" style="width:{PILLSPEC[b["photo"]][2]}mm"><span>{b["no"]}</span></div>')
-        arc = (f'<div class="arcbox"><svg width="170mm" height="199mm" viewBox="0 0 170 199">'
-               f'<circle cx="0" cy="{cy:.1f}" r="{R}" fill="none" stroke="#A89580" stroke-width="0.3"/>'
-               f'<circle cx="0" cy="{cy:.1f}" r="{R - 16}" fill="none" stroke="#CFC2B3" stroke-width="0.25" stroke-dasharray="1 1.4"/></svg>'
-               + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
+        arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
     head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2>알고케어 프레스티지 보틀 품질 비교 자료 목차</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
             f'<div class="tc-list">{items}</div>{footer()}</section>')
