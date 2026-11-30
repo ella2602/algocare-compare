@@ -207,7 +207,7 @@ BOTTLES = [
         ("비타민D 1,000IU · 고함량 B군", "비타민D 1,000IU와 고함량 B군으로, 별도의 비타민D 보충이나 B 컴플렉스 보충이 필요 없는 설계"),
         ("B6 · 지용성 A · K는 보수적 설계", "지용성 비타민 A · K는 1일 영양성분 기준치의 40%로 안전성을 고려한 설계"),
       ],
-      core="B군 및 비타민D 고함량을 더한 프리미엄 멀티"),
+      core="Quatrefolic® 활성형 엽산, Metazome™ 비타민C에 B군 및 비타민D 고함량을 더한 프리미엄 멀티"),
  dict(key="sleep-pre", no="02", en="SLEEP · PRESTIGE", table="2. 프레스티지 수면", prerelease=True,
       name="알고케어 프레스티지 수면 케어", photo="mela",
       hero="라임과피추출물에<br>테아닌·유단백가수분해물·가바를 더한<br>프리미엄 수면 올인원",
