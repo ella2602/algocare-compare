@@ -199,15 +199,15 @@ def render_table(rows, dense=False):
 BOTTLES = [
  dict(key="multi-pre", no="01", en="MULTI · PRESTIGE", table="1. 프레스티지 멀티", prerelease=True,
       name="알고케어 프레스티지 멀티미네랄비타민", photo="multi",
-      hero="Quatrefolic® 활성형 엽산·<br>메타좀 비타민C·헴철,<br>한 단계 위의 프리미엄 멀티",
-      stats=[("1,000", "IU", "비타민D (기준치 250%)"), ("Quatrefolic®", "", "활성형 엽산"), ("3,500", "% 이상", "B1 · B2 · B12 (기준치 대비)")],
+      hero="고함량 B군에, Quatrefolic® 활성형 엽산,<br>메타좀 비타민C를 더한 프리미엄 멀티", hero_fs="22pt",
+      stats=[("Quatrefolic®", "", "활성형 엽산", 1.3), ("1,000", "IU", "비타민D (기준치 250%)"), ("메타좀", "", "비타민C 200mg"), ("3,500", "% 이상", "B1 · B2 · B12 (기준치 대비)", 1.15)],
       points=[
         ("Quatrefolic® 활성형 엽산", "국내 건강기능식품에 쓸 수 있는 유일한 활성형 비타민인 활성형 엽산(5-MTHF) 사용"),
-        ("메타좀 비타민C · 헴철", "비교 제품 중 활성형 엽산 · 메타좀 비타민C 사용을 표기한 멀티는 없음"),
-        ("비타민D 1,000IU · B군 고함량", "D 250%로 비타민D도 충분히. B1 · B2 50mg, B12 500㎍"),
-        ("B6 · 지용성 A · K는 보수적으로", "고함량 장기 섭취 시 주의가 필요한 B6는 보수적으로, A · K는 기본 멀티와 같은 40%"),
+        ("메타좀 비타민C · 헴철", "생체 흡수율을 고려한 메타좀 비타민C, 헴철 사용"),
+        ("비타민D 1,000IU · 고함량 B군", "비타민D 1,000IU와 고함량 B군으로, 별도의 비타민D 보충이나 B 컴플렉스 보충이 필요 없는 설계"),
+        ("B6 · 지용성 A · K는 보수적 설계", "지용성 비타민 A · K는 1일 영양성분 기준치의 40%로 안전성을 고려한 설계"),
       ],
-      core="활성형 엽산 · 메타좀 비타민C · 헴철에 B군 고함량을 더한 프리미엄 멀티"),
+      core="B군 및 비타민D 고함량을 더한 프리미엄 멀티"),
  dict(key="sleep-pre", no="02", en="SLEEP · PRESTIGE", table="2. 프레스티지 수면", prerelease=True,
       name="알고케어 프레스티지 수면 케어", photo="mela",
       hero="라임과피추출물에<br>테아닌·유단백가수분해물·가바를 더한<br>프리미엄 수면 올인원",
@@ -365,13 +365,13 @@ def photo_visual(b):
     cap = html.escape(b.get("pillcap", ""))
     if VISUAL == "duo":      # A. 세로 2단: 보틀 + 알약 매크로 스트립, 같은 톤·같은 캡션 체계
         nm = b["name"]
-        for pre in ("알고케어 프레스티지 ", "알고케어 뉴트리션 ", "알고케어 "):
+        for pre in ("알고케어 뉴트리션 ", "알고케어 "):
             if nm.startswith(pre):
                 brand, prod = pre.strip(), nm[len(pre):]; break
         else:
             brand, prod = "알고케어", nm
         label = (f'<div class="vd-name"><span>{html.escape(brand)}</span>'
-                 f'<b>{html.escape(prod)}</b></div>')
+                 f'<b>{html.escape(prod).replace("프레스티지 ", "프레스티지<br>", 1)}</b></div>')
         return (f'<div class="visual v-duo"><div class="vd-top" style="{bt}">{label}</div>'
                 f'<div class="vd-bot">{real_pills(b["photo"])}</div></div>')
     if VISUAL == "lens":     # B. 보틀 전면 + 원형 매크로 렌즈, 리더 라인과 캡션으로 보틀에 연결
@@ -504,7 +504,7 @@ def lineup(appendix=None):
             f'<h2>알고케어 프레스티지 보틀 품질 비교 자료 목차</h2></header><div class="lu-grid dense" style="grid-template-columns:1fr;grid-template-rows:repeat({len(rows)},1fr);bottom:30mm">{items}</div>{footer()}</section>')
 
 
-TOC = os.environ.get("TOC", "list")
+TOC = os.environ.get("TOC", "arc")
 TOC_CSS = """<style>
 .toc2 .tc-row{display:grid;grid-template-columns:30mm 12mm 1fr 62mm;align-items:center;border-bottom:0.4pt solid var(--line)}
 .toc2 .tc-list{position:absolute;left:14mm;right:14mm;top:33mm;bottom:22mm;display:grid;grid-template-rows:repeat(4,1fr)}
@@ -522,12 +522,12 @@ TOC_CSS = """<style>
 .toc2.arc .tc-list{left:112mm}
 .toc2.arc .tc-row{grid-template-columns:12mm 1fr 52mm}
 .toc2.arc .tc-nm{font-size:12pt}
-.toc2 .arcbox{position:absolute;left:0;top:0;bottom:11mm;width:104mm;background:var(--warm);overflow:hidden}
+.toc2 .arcbox{position:absolute;left:0;top:0;bottom:11mm;width:104mm;background:linear-gradient(180deg,#ebddd0 0%,#e1d3c6 22%,#e0d2c5 60%,#e2d4c7 100%);overflow:hidden}
 .toc2 .arcbox svg{position:absolute;left:0;top:0}
-.toc2 .ap{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1.6mm}
-.toc2 .ap img{width:19mm;filter:drop-shadow(0 1.4mm 2mm rgba(0,0,0,.2))}
+.toc2 .ap{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}.toc2 .ap span{position:absolute;left:100%;margin-left:3mm;top:50%;transform:translateY(-50%)}
+.toc2 .ap img{filter:drop-shadow(0.9mm 0.35mm 0.35mm rgba(74,52,34,.42)) drop-shadow(1.8mm 0.8mm 1.4mm rgba(74,52,34,.16))}
 .toc2 .ap span{font-size:8pt;font-weight:700;color:var(--orange);letter-spacing:.06em}
-.toc2 .arc-cap{position:absolute;left:12mm;bottom:12mm;font-size:6.6pt;letter-spacing:.22em;color:var(--mute);font-weight:600}
+.toc2 .arc-cap{position:absolute;left:14mm;top:13mm;font-size:6.6pt;letter-spacing:.22em;color:#7a7068;font-weight:600;line-height:1.9}.toc2 .arc-cap b{display:block;letter-spacing:.02em;font-weight:500;font-size:6.4pt}
 </style>"""
 
 def lineup(appendix=None):
@@ -552,11 +552,11 @@ def lineup(appendix=None):
         pts = []
         for i, b in enumerate(BOTTLES):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
-            pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png"><span>{b["no"]}</span></div>')
+            pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png" style="width:{PILLSPEC[b["photo"]][2]}mm"><span>{b["no"]}</span></div>')
         arc = (f'<div class="arcbox"><svg width="104mm" height="199mm" viewBox="0 0 104 199">'
                f'<circle cx="0" cy="{cy:.1f}" r="{R}" fill="none" stroke="#F47B1A" stroke-width="0.35"/>'
                f'<circle cx="0" cy="{cy:.1f}" r="{R - 16}" fill="none" stroke="#D9D2C8" stroke-width="0.25" stroke-dasharray="1 1.4"/></svg>'
-               + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
+               + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES<b>정제 실물 크기 1:1 · 베이직 라인 기준 이미지</b></div></div>')
     head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2>알고케어 프레스티지 보틀 품질 비교 자료 목차</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
             f'<div class="tc-list">{items}</div>{footer()}</section>')
@@ -601,6 +601,6 @@ document.fonts.ready.then(()=>{{
   document.body.dataset.fitted='1';
 }});
 </script></body></html>"""
-(ROOT / ("deck_full_현대백화점_프레스티지보틀.html" if TOC == "list" else f"deck_toc_{TOC}.html")).write_text(re.sub(r"\(가칭\)\s*", "", doc), encoding="utf-8")
+(ROOT / "deck_full_현대백화점_프레스티지보틀.html").write_text(re.sub(r"\(가칭\)\s*", "", doc), encoding="utf-8")
 print("pages:", len(pages))
 
