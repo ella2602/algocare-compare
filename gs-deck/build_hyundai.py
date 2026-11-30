@@ -222,11 +222,11 @@ BOTTLES = [
  dict(key="eye-pre", no="03", en="EYE · PRESTIGE", table="3. 프레스티지 눈 건강", prerelease=True,
       name="알고케어 프레스티지 아이케어", photo="lutein",
       hero="Indena Mirtoselect® 빌베리와<br>아스타잔틴을 더한 프리미엄 눈 건강 보틀",
-      stats=[("12", "mg", "Lute-gen® 루테인 · 지아잔틴", 1.3), ("160", "mg", "Mirtoselect® 빌베리", 1.15), ("6", "mg", "아스타잔틴"), ("3", "가지", "기능성 함량 성분")],
+      stats=[("24", "mg", "Lute-gen® 루테인 · 지아잔틴", 1.3), ("160", "mg", "Mirtoselect® 빌베리", 1.15), ("6", "mg", "아스타잔틴"), ("3", "가지", "기능성 함량 성분")],
       points=[
         ("황반 관리 + 눈 피로 관리", "루테인지아잔틴에 아스타잔틴 · 빌베리를 한 보틀에 담은 프레스티지 눈 케어 라인"),
         ("Indena Mirtoselect® 빌베리 160mg", "다수의 인체시험을 보유한 이탈리아 Indena사의 고농축 Mirtoselect® 개별인정형 빌베리 사용"),
-        ("Lute-gen® 루테인 10 + 지아잔틴 2mg", "Lute-gen®(Bio-gen Extracts) 개별인정형 원료 / 아스타잔틴 6mg, 빌베리 160mg과 함께 기능성 함량으로 충분히"),
+        ("Lute-gen® 루테인 20 + 지아잔틴 4mg", "Lute-gen®(Bio-gen Extracts) 개별인정형 원료 / 아스타잔틴 6mg, 빌베리 160mg과 함께 기능성 함량으로 충분히"),
         ("눈 건강 시너지 부원료 9종", "결명자 · 구기자추출물 · 아로니아 · 블루베리 등 시너지 부원료 9종을 장용성 연질캡슐 한 알에 담음"),
       ],
       core="루테인 · 아스타잔틴 · 빌베리 3가지를 모두 기능성 함량으로 담은 눈 건강 보틀"),
