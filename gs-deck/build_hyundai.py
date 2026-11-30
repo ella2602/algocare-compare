@@ -558,7 +558,7 @@ def lineup(appendix=None):
         pts = []
         for i, b in enumerate(BOTTLES):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
-            pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png" style="width:{PILLSPEC[b["photo"]][2]}mm"><span>{b["no"]}</span></div>')
+            pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png" style="width:{PILLSPEC[b["photo"]][2]}mm"></div>')
         arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
     head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2 style="font-size:20pt;margin-top:7mm">알고케어 프레스티지 보틀</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
