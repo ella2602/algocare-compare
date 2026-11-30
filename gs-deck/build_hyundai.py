@@ -510,7 +510,7 @@ TOC_CSS = """<style>
 .toc2 .tc-list{position:absolute;left:14mm;right:14mm;top:44mm;bottom:20mm;display:grid;grid-template-rows:repeat(4,1fr)}
 .toc2 .tc-pill{display:flex;align-items:center;justify-content:center;height:100%}
 .toc2 .tc-pill img{width:17mm;filter:drop-shadow(0 1.2mm 1.6mm rgba(0,0,0,.18))}
-.toc2 .tc-no{font-size:16pt;font-weight:700;color:var(--orange);letter-spacing:.02em}
+.toc2 .tc-no{font-size:20pt;font-weight:700;color:var(--orange);letter-spacing:.02em}
 .toc2 .tc-nm{font-size:13pt;font-weight:700;letter-spacing:-0.03em;color:var(--ink)}
 .toc2 .tc-nm em{font-style:normal;margin-left:2mm;font-size:6.2pt;padding:.2mm 1.6mm;border:0.5pt solid var(--orange);color:var(--orange-d);border-radius:5mm;vertical-align:2.5pt;font-weight:500}
 .toc2 .tc-hero{margin-top:1.4mm;font-size:8.4pt;color:var(--ink2);letter-spacing:-0.01em}
@@ -520,7 +520,7 @@ TOC_CSS = """<style>
 .toc2 .tc-sub i{flex:1;border-bottom:0.6pt dotted var(--line2);transform:translateY(-1mm)}
 .toc2 .tc-sub b{font-weight:700;color:var(--ink);letter-spacing:.04em}
 .toc2.arc .tc-list{left:112mm}
-.toc2.arc .tc-row{grid-template-columns:12mm 1fr 44mm}.toc2.arc .tc-hero{white-space:nowrap;font-size:7.9pt}
+.toc2.arc .tc-row{grid-template-columns:15mm 1fr 40mm}.toc2.arc .tc-hero{white-space:nowrap;font-size:8.8pt}
 .toc2.arc .tc-nm{font-size:12pt}
 .toc2 .arcbox{position:absolute;left:0;top:0;bottom:11mm;width:170mm;background:linear-gradient(90deg,#e6d8cb 0%,#e9ddd1 30%,#f1e8df 50%,#f9f5f1 66%,#FEFEFE 80%);overflow:hidden}
 .toc2 .arcbox svg{position:absolute;left:0;top:0}
