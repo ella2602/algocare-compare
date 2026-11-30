@@ -324,10 +324,10 @@ SUFFIX = "" if VISUAL == DEFAULT_VISUAL else f"_{VISUAL}"
 #           연질캡슐 OV 7.5 약 12.6×7.6mm = 업계 표준(ChinaHealthSource 소프트젤 몰드 표 7.5 Oval 0.38~0.46mL, TES/Technophar 표 6.2~7.5 minims). 길이 12.6mm에 맞춤
 #           연질캡슐 OV2 = mm 출처 없음 → 캡션 '확인 중', 눈금자 생략 (렌더 크기는 위키 추정 10.5mm)
 PILLSPEC = {  # key: (1일 알 수, 종류, 길이 mm, 확정 여부)
-    "multi": (6, "tab", 5.1, True), "rhod": (6, "tab", 5.1, True), "milk": (3, "tab", 5.1, True),
+    "multi": (8, "tab", 5.1, True), "rhod": (6, "tab", 5.1, True), "milk": (3, "tab", 5.1, True),
     "vitd": (1, "tab", 5.1, True), "banaba": (1, "tab", 5.1, True), "mag": (7, "tab", 5.1, True),
     "calmag": (14, "tab", 5.1, True), "catechin": (7, "tab", 5.1, True), "boswellia": (8, "tab", 5.1, True),
-    "mela": (3, "tab", 5.1, True),
+    "mela": (7, "tab", 5.1, True),
     "omega": (3, "soft", 12.6, True), "coq": (1, "soft", 12.6, True), "lutein": (1, "soft", 12.6, True),
     "probio": (1, "hard", 15.9, True),
 }
