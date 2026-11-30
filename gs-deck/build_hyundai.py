@@ -220,7 +220,7 @@ BOTTLES = [
       ],
       core="라임과피 · 유단백가수분해물 · 테아닌 3가지 기능성 원료를 한 보틀에 담은 수면 올인원"),
  dict(key="eye-pre", no="03", en="EYE · PRESTIGE", table="3. 프레스티지 눈 건강", prerelease=True,
-      name="알고케어 프레스티지 눈 건강", photo="lutein",
+      name="알고케어 프레스티지 아이케어", photo="lutein",
       hero="Indena Mirtoselect® 빌베리와<br>아스타잔틴을 더한 프리미엄 눈 건강 보틀",
       stats=[("160", "mg", "Mirtoselect® 빌베리"), ("6", "mg", "아스타잔틴"), ("3", "가지", "기능성 함량 성분")],
       points=[
