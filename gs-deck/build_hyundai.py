@@ -232,7 +232,7 @@ BOTTLES = [
       core="루테인 · 아스타잔틴 · 빌베리 3가지를 모두 기능성 함량으로 담은 눈 건강 보틀"),
  dict(key="stress-pre", no="04", en="STRESS · PRESTIGE", table="4. 프레스티지 스트레스", prerelease=True,
       name="알고케어 프레스티지 스트레스 케어", photo="rhod",
-      hero="Affron® 사프란에 홍경천·테아닌을 더한<br>프리미엄 스트레스 올인원",
+      hero="Affron® 사프란에 홍경천·테아닌을 더한<br>프리미엄 스트레스 올인원 보틀",
       stats=[("28", "mg", "Affron® 사프란 추출물"), ("300", "mg", "홍경천 추출물"), ("200", "mg", "L-테아닌")],
       points=[
         ("개별인정형 사프란 추출물 Affron®", "28mg 소량으로 스트레스로 인한 긴장 완화에 도움을 줄 수 있는 개별인정형 원료"),
