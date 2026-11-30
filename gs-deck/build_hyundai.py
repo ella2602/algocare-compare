@@ -503,6 +503,64 @@ def lineup(appendix=None):
     return (f'<section class="page lineup"><header class="tp-h">'
             f'<h2>알고케어 프레스티지 보틀 품질 비교 자료 목차</h2></header><div class="lu-grid dense" style="grid-template-columns:1fr;grid-template-rows:repeat({len(rows)},1fr);bottom:30mm">{items}</div>{footer()}</section>')
 
+
+TOC = os.environ.get("TOC", "list")
+TOC_CSS = """<style>
+.toc2 .tc-row{display:grid;grid-template-columns:30mm 12mm 1fr 62mm;align-items:center;border-bottom:0.4pt solid var(--line)}
+.toc2 .tc-list{position:absolute;left:14mm;right:14mm;top:33mm;bottom:22mm;display:grid;grid-template-rows:repeat(4,1fr)}
+.toc2 .tc-pill{display:flex;align-items:center;justify-content:center;height:100%}
+.toc2 .tc-pill img{width:17mm;filter:drop-shadow(0 1.2mm 1.6mm rgba(0,0,0,.18))}
+.toc2 .tc-no{font-size:16pt;font-weight:700;color:var(--orange);letter-spacing:.02em}
+.toc2 .tc-nm{font-size:13pt;font-weight:700;letter-spacing:-0.03em;color:var(--ink)}
+.toc2 .tc-nm em{font-style:normal;margin-left:2mm;font-size:6.2pt;padding:.2mm 1.6mm;border:0.5pt solid var(--orange);color:var(--orange-d);border-radius:5mm;vertical-align:2.5pt;font-weight:500}
+.toc2 .tc-hero{margin-top:1.4mm;font-size:8.4pt;color:var(--ink2);letter-spacing:-0.01em}
+.toc2 .tc-sub{display:flex;flex-direction:column;gap:2.2mm;font-size:8.6pt;color:var(--ink2)}
+.toc2 .tc-sub div{display:flex;align-items:baseline;gap:2mm}
+.toc2 .tc-sub span{white-space:nowrap}
+.toc2 .tc-sub i{flex:1;border-bottom:0.6pt dotted var(--line2);transform:translateY(-1mm)}
+.toc2 .tc-sub b{font-weight:700;color:var(--ink);letter-spacing:.04em}
+.toc2.arc .tc-list{left:112mm}
+.toc2.arc .tc-row{grid-template-columns:12mm 1fr 52mm}
+.toc2.arc .tc-nm{font-size:12pt}
+.toc2 .arcbox{position:absolute;left:0;top:0;bottom:11mm;width:104mm;background:var(--warm);overflow:hidden}
+.toc2 .arcbox svg{position:absolute;left:0;top:0}
+.toc2 .ap{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1.6mm}
+.toc2 .ap img{width:19mm;filter:drop-shadow(0 1.4mm 2mm rgba(0,0,0,.2))}
+.toc2 .ap span{font-size:8pt;font-weight:700;color:var(--orange);letter-spacing:.06em}
+.toc2 .arc-cap{position:absolute;left:12mm;bottom:12mm;font-size:6.6pt;letter-spacing:.22em;color:var(--mute);font-weight:600}
+</style>"""
+
+def lineup(appendix=None):
+    rows = []
+    for i, b in enumerate(BOTTLES):
+        hp = 2 + 2 * i
+        sub = (f'<div class="tc-sub"><div><span>보틀 개요</span><i></i><b>p.{hp:02d}</b></div>'
+               f'<div><span>퀄리티 비교표</span><i></i><b>p.{hp + 1:02d}</b></div></div>')
+        nm = (f'<div><div class="tc-nm">{html.escape(b["name"])}<em>출시 예정</em></div>'
+              f'<div class="tc-hero">{b["hero"].replace("<br>", " ")}</div></div>')
+        pill = f'<div class="tc-pill"><img src="img/cut/{b["photo"]}_pill11.png"></div>'
+        rows.append((pill if TOC == "list" else "") + f'<div class="tc-no">{b["no"]}</div>{nm}{sub}')
+    items = "".join(f'<div class="tc-row">{r}</div>' for r in rows)
+    arc = ""
+    if TOC == "arc":
+        # 반원: 중심 (0, 96.5mm), 반지름 66mm. 정제 4개를 반원 위에 배치
+        import math
+        # 목차 줄 중심 높이에 정제를 맞춤: 목록 top 33mm, bottom 22mm → 4행
+        rowh = (210 - 33 - 22) / 4
+        ys = [33 + rowh * (i + .5) for i in range(4)]
+        cy, R = (ys[0] + ys[-1]) / 2, 72
+        pts = []
+        for i, b in enumerate(BOTTLES):
+            y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
+            pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png"><span>{b["no"]}</span></div>')
+        arc = (f'<div class="arcbox"><svg width="104mm" height="199mm" viewBox="0 0 104 199">'
+               f'<circle cx="0" cy="{cy:.1f}" r="{R}" fill="none" stroke="#F47B1A" stroke-width="0.35"/>'
+               f'<circle cx="0" cy="{cy:.1f}" r="{R - 16}" fill="none" stroke="#D9D2C8" stroke-width="0.25" stroke-dasharray="1 1.4"/></svg>'
+               + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
+    head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2>알고케어 프레스티지 보틀 품질 비교 자료 목차</h2></header>'
+    return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
+            f'<div class="tc-list">{items}</div>{footer()}</section>')
+
 def closing():
     pillars = [
         ("SOURCE", "글로벌 프리미엄 원료를 씁니다", "Polaris · Indena · DSM · Gnosis MenaQ7® · Laila SERRATRIN® · 일동바이오사이언스 외 — 성분마다 검증된 프리미엄 원료사 원료 사용"),
@@ -543,6 +601,6 @@ document.fonts.ready.then(()=>{{
   document.body.dataset.fitted='1';
 }});
 </script></body></html>"""
-(ROOT / "deck_full_현대백화점_프레스티지보틀.html").write_text(re.sub(r"\(가칭\)\s*", "", doc), encoding="utf-8")
+(ROOT / ("deck_full_현대백화점_프레스티지보틀.html" if TOC == "list" else f"deck_toc_{TOC}.html")).write_text(re.sub(r"\(가칭\)\s*", "", doc), encoding="utf-8")
 print("pages:", len(pages))
 
