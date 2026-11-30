@@ -510,7 +510,7 @@ TOC_CSS = """<style>
 .toc2 .tc-list{position:absolute;left:14mm;right:14mm;top:44mm;bottom:20mm;display:grid;grid-template-rows:repeat(4,1fr)}
 .toc2 .tc-pill{display:flex;align-items:center;justify-content:center;height:100%}
 .toc2 .tc-pill img{width:17mm;filter:drop-shadow(0 1.2mm 1.6mm rgba(0,0,0,.18))}
-.toc2 .tc-no{font-size:20pt;font-weight:700;color:var(--orange);letter-spacing:.02em}
+.toc2 .tc-no{font-size:22pt;font-weight:700;color:var(--orange);letter-spacing:.02em}
 .toc2 .tc-nm{font-size:13pt;font-weight:700;letter-spacing:-0.03em;color:var(--ink)}
 .toc2 .tc-nm em{font-style:normal;margin-left:2mm;font-size:6.2pt;padding:.2mm 1.6mm;border:0.5pt solid var(--orange);color:var(--orange-d);border-radius:5mm;vertical-align:2.5pt;font-weight:500}
 .toc2 .tc-hero{margin-top:1.4mm;font-size:8.4pt;color:var(--ink2);letter-spacing:-0.01em}
@@ -519,9 +519,9 @@ TOC_CSS = """<style>
 .toc2 .tc-sub span{white-space:nowrap}
 .toc2 .tc-sub i{flex:1;border-bottom:0.6pt dotted var(--line2);transform:translateY(-1mm)}
 .toc2 .tc-sub b{font-weight:700;color:var(--ink);letter-spacing:.04em}
-.toc2.arc .tc-list{left:112mm}
-.toc2.arc .tc-row{grid-template-columns:15mm 1fr 40mm}.toc2.arc .tc-hero{white-space:nowrap;font-size:8.8pt}
-.toc2.arc .tc-nm{font-size:12pt}
+.toc2.arc .tc-list{left:102mm}
+.toc2.arc .tc-row{grid-template-columns:16mm 1fr 42mm;column-gap:5mm}.toc2.arc .tc-hero{white-space:nowrap;font-size:9.4pt}.toc2.arc .tc-sub{font-size:9.4pt}.toc2.arc .tc-nm em{font-size:6.8pt}
+.toc2.arc .tc-nm{font-size:13.6pt}
 .toc2 .arcbox{position:absolute;left:0;top:0;bottom:11mm;width:170mm;background:linear-gradient(90deg,#e6d8cb 0%,#e9ddd1 30%,#f1e8df 50%,#f9f5f1 66%,#FEFEFE 80%);overflow:hidden}
 .toc2 .arcbox svg{position:absolute;left:0;top:0}
 .toc2 .ap{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}.toc2 .ap span{position:absolute;left:100%;margin-left:3mm;top:50%;transform:translateY(-50%)}
@@ -560,7 +560,7 @@ def lineup(appendix=None):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
             pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png" style="width:{PILLSPEC[b["photo"]][2]}mm"></div>')
         arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
-    head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2 style="font-size:20pt;margin-top:7mm">알고케어 프레스티지 보틀</h2></header>'
+    head = '<header class="tp-h"' + (' style="padding-left:102mm;position:relative"' if TOC == "arc" else "") + '><h2 style="font-size:22pt;margin-top:12mm">알고케어 프레스티지 보틀</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
             f'<div class="tc-list">{items}</div>{footer()}</section>')
 
