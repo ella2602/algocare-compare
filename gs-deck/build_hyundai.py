@@ -199,7 +199,7 @@ def render_table(rows, dense=False):
 BOTTLES = [
  dict(key="multi-pre", no="01", en="MULTI · PRESTIGE", table="1. 프레스티지 멀티", prerelease=True,
       name="알고케어 프레스티지 멀티미네랄비타민", photo="multi",
-      hero="고함량 B군에, Quatrefolic® 활성형 엽산,<br>Metazome™ 비타민C를 더한 프리미엄 멀티", hero_fs="22pt",
+      hero="고함량 B군에, Quatrefolic® 활성형 엽산과<br>Metazome™ 비타민C를 더한 프리미엄 멀티", hero_fs="22pt",
       stats=[("Quatrefolic®", "", "활성형 엽산", 1.3), ("1,000", "IU", "비타민D (기준치 250%)"), ("Metazome™", "", "비타민C 200mg", 1.2), ("3,500", "% 이상", "B1 · B2 · B12 (기준치 대비)", 1.15)],
       points=[
         ("Quatrefolic® 활성형 엽산", "국내 건강기능식품에 쓸 수 있는 유일한 활성형 비타민인 활성형 엽산(5-MTHF) 사용"),
@@ -360,7 +360,7 @@ def __real_pills(k):
     return f'<div class="vd-real">{pills}{scale}<div class="vd-cap"><span>{"ACTUAL SIZE · 1:1" if ok else "DAILY SERVING"}</span><b>{cap}</b></div></div>'
 
 def photo_visual(b):
-    bt = f'background-image:url(img/{b["photo"]}_bottle.jpg)'
+    bt = f'background-image:url(img/prestige/{b["photo"]}_bottle.jpg)'
     pl = f'background-image:url(img/{b["photo"]}_pill.jpg)'
     cap = html.escape(b.get("pillcap", ""))
     if VISUAL == "duo":      # A. 세로 2단: 보틀 + 알약 매크로 스트립, 같은 톤·같은 캡션 체계
