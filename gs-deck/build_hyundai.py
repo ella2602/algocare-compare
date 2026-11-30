@@ -210,7 +210,7 @@ BOTTLES = [
       core="Quatrefolic® 활성형 엽산, Metazome™ 비타민C에 B군 및 비타민D 고함량을 더한 프리미엄 멀티"),
  dict(key="sleep-pre", no="02", en="SLEEP · PRESTIGE", table="2. 프레스티지 수면", prerelease=True,
       name="알고케어 프레스티지 수면 케어", photo="mela",
-      hero="라임과피추출물에<br>테아닌·유단백가수분해물·가바를 더한<br>프리미엄 수면 올인원",
+      hero="BENESOMNO™ 라임과피추출물에<br>테아닌·유단백가수분해물·가바를 더한<br>프리미엄 수면 올인원",
       stats=[("300", "mg", "라임과피추출물"), ("300", "mg", "유단백가수분해물"), ("200", "mg", "L-테아닌")],
       points=[
         ("개별인정형 라임과피추출물 300mg", "수면의 질 개선에 도움을 줄 수 있는 개별인정형 원료(제2025-26호)를 1일 기능성 함량으로"),
@@ -520,7 +520,7 @@ TOC_CSS = """<style>
 .toc2 .tc-sub i{flex:1;border-bottom:0.6pt dotted var(--line2);transform:translateY(-1mm)}
 .toc2 .tc-sub b{font-weight:700;color:var(--ink);letter-spacing:.04em}
 .toc2.arc .tc-list{left:112mm}
-.toc2.arc .tc-row{grid-template-columns:12mm 1fr 52mm}
+.toc2.arc .tc-row{grid-template-columns:12mm 1fr 44mm}.toc2.arc .tc-hero{white-space:nowrap;font-size:7.9pt}
 .toc2.arc .tc-nm{font-size:12pt}
 .toc2 .arcbox{position:absolute;left:0;top:0;bottom:11mm;width:170mm;background:linear-gradient(90deg,#e6d8cb 0%,#e9ddd1 30%,#f1e8df 50%,#f9f5f1 66%,#FEFEFE 80%);overflow:hidden}
 .toc2 .arcbox svg{position:absolute;left:0;top:0}
