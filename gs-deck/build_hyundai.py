@@ -540,7 +540,13 @@ def lineup(appendix=None):
               f'<div class="tc-hero">{b["hero"].replace("<br>", " ")}</div></div>')
         pill = f'<div class="tc-pill"><img src="img/cut/{b["photo"]}_pill11.png"></div>'
         rows.append((pill if TOC == "list" else "") + f'<div class="tc-no">{b["no"]}</div>{nm}{sub}')
-    items = "".join(f'<div class="tc-row">{r}</div>' for r in rows)
+    import math as _m
+    _rowh = (210 - 33 - 22) / 4
+    _ys = [33 + _rowh * (i + .5) for i in range(len(rows))]
+    _cy = (_ys[0] + _ys[-1]) / 2
+    _xs = [_m.sqrt(72 * 72 - (y - _cy) ** 2) for y in _ys]
+    _ind = [(x - min(_xs)) * .35 if TOC == "arc" else 0 for x in _xs]
+    items = "".join(f'<div class="tc-row" style="padding-left:{_ind[i]:.1f}mm">{r}</div>' for i, r in enumerate(rows))
     arc = ""
     if TOC == "arc":
         # 반원: 중심 (0, 96.5mm), 반지름 66mm. 정제 4개를 반원 위에 배치
@@ -554,7 +560,7 @@ def lineup(appendix=None):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
             pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png" style="width:{PILLSPEC[b["photo"]][2]}mm"><span>{b["no"]}</span></div>')
         arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
-    head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2>알고케어 프레스티지 보틀 품질 비교 자료 목차</h2></header>'
+    head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2>알고케어 프레스티지 보틀 목차</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
             f'<div class="tc-list">{items}</div>{footer()}</section>')
 
