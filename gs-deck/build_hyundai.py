@@ -210,7 +210,7 @@ BOTTLES = [
       core="Quatrefolic® 활성형 엽산, Metazome™ 비타민C에 B군 및 비타민D 고함량을 더한 프리미엄 멀티"),
  dict(key="sleep-pre", no="02", en="SLEEP · PRESTIGE", table="2. 프레스티지 수면", prerelease=True,
       name="알고케어 프레스티지 수면 케어", photo="mela",
-      hero="BENESOMNO™ 라임과피추출물에<br>테아닌·유단백가수분해물·가바를 더한<br>프리미엄 수면 올인원 보틀",
+      hero="라임과피추출물에 테아닌·유단백가수분해물·가바를 더한<br>수면 올인원 보틀", hero_fs="21pt",
       stats=[("300", "mg", "BENESOMNO™ 라임과피추출물", 1.35), ("300", "mg", "유단백가수분해물", 1.1), ("200", "mg", "L-테아닌"), ("50", "mg", "가바")],
       points=[
         ("개별인정형 라임과피추출물 300mg", "수면의 질 개선에 도움을 줄 수 있는 개별인정형 원료(제2025-26호)를 1일 기능성 함량을 담음"),
