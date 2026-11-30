@@ -507,7 +507,7 @@ def lineup(appendix=None):
 TOC = os.environ.get("TOC", "arc")
 TOC_CSS = """<style>
 .toc2 .tc-row{display:grid;grid-template-columns:30mm 12mm 1fr 62mm;align-items:center;border-bottom:0.4pt solid var(--line)}
-.toc2 .tc-list{position:absolute;left:14mm;right:14mm;top:33mm;bottom:22mm;display:grid;grid-template-rows:repeat(4,1fr)}
+.toc2 .tc-list{position:absolute;left:14mm;right:14mm;top:44mm;bottom:20mm;display:grid;grid-template-rows:repeat(4,1fr)}
 .toc2 .tc-pill{display:flex;align-items:center;justify-content:center;height:100%}
 .toc2 .tc-pill img{width:17mm;filter:drop-shadow(0 1.2mm 1.6mm rgba(0,0,0,.18))}
 .toc2 .tc-no{font-size:16pt;font-weight:700;color:var(--orange);letter-spacing:.02em}
@@ -541,8 +541,8 @@ def lineup(appendix=None):
         pill = f'<div class="tc-pill"><img src="img/cut/{b["photo"]}_pill11.png"></div>'
         rows.append((pill if TOC == "list" else "") + f'<div class="tc-no">{b["no"]}</div>{nm}{sub}')
     import math as _m
-    _rowh = (210 - 33 - 22) / 4
-    _ys = [33 + _rowh * (i + .5) for i in range(len(rows))]
+    _rowh = (210 - 44 - 20) / 4
+    _ys = [44 + _rowh * (i + .5) for i in range(len(rows))]
     _cy = (_ys[0] + _ys[-1]) / 2
     _xs = [_m.sqrt(72 * 72 - (y - _cy) ** 2) for y in _ys]
     _ind = [(x - min(_xs)) * .35 if TOC == "arc" else 0 for x in _xs]
@@ -552,15 +552,15 @@ def lineup(appendix=None):
         # 반원: 중심 (0, 96.5mm), 반지름 66mm. 정제 4개를 반원 위에 배치
         import math
         # 목차 줄 중심 높이에 정제를 맞춤: 목록 top 33mm, bottom 22mm → 4행
-        rowh = (210 - 33 - 22) / 4
-        ys = [33 + rowh * (i + .5) for i in range(4)]
+        rowh = (210 - 44 - 20) / 4
+        ys = [44 + rowh * (i + .5) for i in range(4)]
         cy, R = (ys[0] + ys[-1]) / 2, 72
         pts = []
         for i, b in enumerate(BOTTLES):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
             pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png" style="width:{PILLSPEC[b["photo"]][2]}mm"><span>{b["no"]}</span></div>')
         arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
-    head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2>알고케어 프레스티지 보틀 목차</h2></header>'
+    head = '<header class="tp-h"' + (' style="padding-left:112mm;position:relative"' if TOC == "arc" else "") + '><h2 style="font-size:20pt;margin-top:7mm">알고케어 프레스티지 보틀</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
             f'<div class="tc-list">{items}</div>{footer()}</section>')
 
@@ -575,7 +575,7 @@ def closing():
             f'<h1>글로벌 프리미엄 원료로, 나에게 딱 맞춘 영양 설계<br><b>알고케어는 다릅니다.</b></h1><div class="pillars">{cards}</div></div>'
             f'<div class="cl-logo">{logo(True, 22)}</div></section>')
 
-CSS = (ROOT / "deck.css").read_text(encoding="utf-8") + (ROOT / "visual_options.css").read_text(encoding="utf-8") + ".cmp td.pharma+td.pharma,.cmp th.pharma+th.pharma{border-left:0.35pt solid #E6E0D8}"
+CSS = (ROOT / "deck.css").read_text(encoding="utf-8") + (ROOT / "visual_options.css").read_text(encoding="utf-8") + ".hp .content{padding-top:21mm}.hp .content .hero{margin-top:1.15em}" + ".cmp td.pharma+td.pharma,.cmp th.pharma+th.pharma{border-left:0.35pt solid #E6E0D8}"
 
 pages = [cover(), lineup()]
 PAGE_OF = {}
