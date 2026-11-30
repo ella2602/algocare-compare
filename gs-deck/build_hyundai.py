@@ -199,11 +199,11 @@ def render_table(rows, dense=False):
 BOTTLES = [
  dict(key="multi-pre", no="01", en="MULTI · PRESTIGE", table="1. 프레스티지 멀티", prerelease=True,
       name="알고케어 프레스티지 멀티미네랄비타민", photo="multi",
-      hero="고함량 B군에, Quatrefolic® 활성형 엽산,<br>메타좀 비타민C를 더한 프리미엄 멀티", hero_fs="22pt",
-      stats=[("Quatrefolic®", "", "활성형 엽산", 1.3), ("1,000", "IU", "비타민D (기준치 250%)"), ("메타좀", "", "비타민C 200mg"), ("3,500", "% 이상", "B1 · B2 · B12 (기준치 대비)", 1.15)],
+      hero="고함량 B군에, Quatrefolic® 활성형 엽산,<br>Metazome™ 비타민C를 더한 프리미엄 멀티", hero_fs="22pt",
+      stats=[("Quatrefolic®", "", "활성형 엽산", 1.3), ("1,000", "IU", "비타민D (기준치 250%)"), ("Metazome™", "", "비타민C 200mg", 1.2), ("3,500", "% 이상", "B1 · B2 · B12 (기준치 대비)", 1.15)],
       points=[
         ("Quatrefolic® 활성형 엽산", "국내 건강기능식품에 쓸 수 있는 유일한 활성형 비타민인 활성형 엽산(5-MTHF) 사용"),
-        ("메타좀 비타민C · 헴철", "생체 흡수율을 고려한 메타좀 비타민C, 헴철 사용"),
+        ("Metazome™ 비타민C · 헴철", "생체 흡수율을 고려한 Metazome™ 비타민C, 헴철 사용"),
         ("비타민D 1,000IU · 고함량 B군", "비타민D 1,000IU와 고함량 B군으로, 별도의 비타민D 보충이나 B 컴플렉스 보충이 필요 없는 설계"),
         ("B6 · 지용성 A · K는 보수적 설계", "지용성 비타민 A · K는 1일 영양성분 기준치의 40%로 안전성을 고려한 설계"),
       ],
