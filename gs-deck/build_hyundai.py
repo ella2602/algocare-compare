@@ -479,7 +479,7 @@ def cover():
     return (f'<section class="page cover cv-{COVER}"><div class="cv-photo" style="background-image:url(img/{img}.jpg)"></div>'
             f'<div class="cv-top">{logo(COVER == "dark", 20)}<span>내부용 / 대외비 · 2026.11</span></div>'
             f'<div class="cv-main"><div class="cv-kicker">ALGOCARE PRESTIGE BOTTLE</div>'
-            f'<h1 style="white-space:nowrap;font-size:31pt"><b>알고케어 프레스티지 보틀</b><br><span style="font-size:20pt;font-weight:300">(출시 예정)</span></h1>'
+            f'<h1 style="white-space:nowrap;font-size:31pt;display:inline-block"><b>알고케어 프레스티지 보틀</b><span style="display:block;text-align:right;font-size:24pt;font-weight:300;margin-top:1mm">(출시 예정)</span></h1>'
             f'<div class="cv-rule"></div><div class="cv-meta">PRESTIGE LINE · 4 BOTTLES · 2026.11</div></div></section>')
 
 def lineup(appendix=None):
