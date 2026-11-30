@@ -569,7 +569,7 @@ def closing():
             f'<h1>글로벌 프리미엄 원료로, 나에게 딱 맞춘 영양 설계<br><b>알고케어는 다릅니다.</b></h1><div class="pillars">{cards}</div></div>'
             f'<div class="cl-logo">{logo(True, 22)}</div></section>')
 
-CSS = (ROOT / "deck.css").read_text(encoding="utf-8") + (ROOT / "visual_options.css").read_text(encoding="utf-8")
+CSS = (ROOT / "deck.css").read_text(encoding="utf-8") + (ROOT / "visual_options.css").read_text(encoding="utf-8") + ".cmp td.pharma+td.pharma,.cmp th.pharma+th.pharma{border-left:0.35pt solid #E6E0D8}"
 
 pages = [cover(), lineup()]
 PAGE_OF = {}
