@@ -1,0 +1,77 @@
+/* ---------- 히어로 비주얼 시안 (build.py VISUAL=duo|lens|studio). classic(기본)에는 영향 없음 ---------- */
+:root{ --pillbg:#E1CFBB; }
+
+/* A. duo — 세로 2단: 보틀 사진 위, 실물 크기(1:1, CSS mm) 알약 띠 아래. 보틀 배경이 띠 톤으로 이어짐 */
+.v-duo{background:var(--pillbg)}
+.v-duo .vd-top{position:absolute;left:0;right:0;top:0;height:77%;background-size:cover;background-position:center 64%}
+.v-duo .vd-top::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(225,207,187,0) 62%,rgba(225,207,187,.6) 93%,var(--pillbg) 100%)}
+.v-duo .vd-bot{position:absolute;left:0;right:0;top:77%;bottom:0;background:var(--pillbg)}
+.v-duo .vd-bot::before{content:"";position:absolute;left:10mm;right:10mm;top:0;height:0.5pt;background:rgba(10,9,9,.22)}
+.v-duo .vd-real{position:absolute;left:10mm;right:10mm;top:6.5mm;bottom:9mm;display:flex;flex-direction:column;justify-content:flex-end}
+.v-duo .rp-row{display:flex;flex-wrap:wrap;align-items:center}
+.v-duo .rp{display:block;height:auto;filter:drop-shadow(0 .35mm .35mm rgba(60,40,20,.28))}
+.v-duo .rp-hard{display:block;border-radius:3mm;
+  background:linear-gradient(90deg,#ECECEA 0 54%,#DCDCD9 54% 100%);
+  box-shadow:inset 0 -.7mm 1mm rgba(0,0,0,.12),inset 0 .5mm .7mm rgba(255,255,255,.8),0 .35mm .45mm rgba(60,40,20,.25)}
+.v-duo .rp-scale{position:relative;margin-top:2.6mm;width:10.15mm;height:4.2mm}
+.v-duo .rp-scale i{position:absolute;left:0;top:0;width:10.15mm;height:1.3mm;
+  background:repeating-linear-gradient(90deg,rgba(10,9,9,.7) 0 .15mm,transparent .15mm 1mm);border-bottom:.15mm solid rgba(10,9,9,.7)}
+.v-duo .rp-scale i::before,.v-duo .rp-scale i::after{content:"";position:absolute;top:-.9mm;width:.15mm;height:2.2mm;background:rgba(10,9,9,.7)}
+.v-duo .rp-scale i::before{left:0}.v-duo .rp-scale i::after{left:10mm}
+.v-duo .rp-scale span{position:absolute;top:1.9mm;font-size:4.6pt;color:var(--ink2);letter-spacing:.02em}
+.v-duo .rp-scale span:first-of-type{left:-.4mm}.v-duo .rp-scale span:last-of-type{left:8.4mm}
+.v-duo .vd-cap{margin-top:2.4mm;display:flex;flex-direction:column;gap:1.1mm}
+.v-duo .vd-cap span{font-size:5.4pt;letter-spacing:.3em;color:var(--orange-d);font-weight:600}
+.v-duo .vd-cap b{font-size:8pt;font-weight:600;color:var(--ink);line-height:1.35;letter-spacing:-0.02em}
+
+/* B. lens — 보틀 전면 + 원형 매크로 렌즈가 보틀 어깨에 걸침, 리더 라인 + 캡션 */
+.v-lens{background-size:cover;background-position:72% 62%}
+.v-lens .vl-fig{position:absolute;right:9mm;top:92mm;width:40mm;text-align:center}
+.v-lens .vl-lens{width:40mm;height:40mm;border-radius:50%;background-size:128% auto;background-position:50% 43%;
+  border:0.9mm solid #FEFEFE;box-shadow:0 3mm 10mm rgba(10,9,9,.16), 0 0 0 0.3pt rgba(10,9,9,.08)}
+.v-lens figcaption{margin-top:3.2mm;font-size:7.2pt;font-weight:600;color:var(--ink);line-height:1.4;letter-spacing:-0.01em}
+.v-lens figcaption span{display:block;font-size:5.4pt;letter-spacing:.3em;color:var(--orange-d);margin-bottom:1mm}
+.v-lens .vl-line{position:absolute;right:49mm;top:111.5mm;width:11mm;height:0.5pt;background:rgba(10,9,9,.45)}
+.v-lens .vl-line::before{content:"";position:absolute;left:-0.9mm;top:-0.9mm;width:1.8mm;height:1.8mm;border-radius:50%;background:var(--orange)}
+
+/* C. studio — 하나의 구성 패널: 같은 라운드·같은 그림자의 보틀 카드 + 알약 카드 + 캡션 */
+.v-studio{background:linear-gradient(180deg,#F3EFEA 0%,#E8E2DA 100%)}
+.v-studio .vs-card{border-radius:1.8mm;background-repeat:no-repeat;box-shadow:0 1.6mm 5mm rgba(10,9,9,.07),0 0 0 0.3pt rgba(10,9,9,.06)}
+.v-studio .vs-bottle{position:absolute;left:10mm;right:10mm;top:12mm;height:130mm;background-size:cover;background-position:center 64%}
+.v-studio .vs-row{position:absolute;left:10mm;right:10mm;top:147mm;bottom:12mm;display:flex;gap:5mm}
+.v-studio .vs-pill{flex:none;width:51mm;height:100%;background-size:128% auto;background-position:50% 44%;background-color:var(--pillbg)}
+.v-studio .vs-cap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1.4mm;padding-bottom:.6mm}
+.v-studio .vs-cap span{font-size:5.2pt;letter-spacing:.22em;color:var(--orange-d);font-weight:600;line-height:1.5}
+.v-studio .vs-cap b{font-size:7.6pt;font-weight:600;color:var(--ink);line-height:1.4;letter-spacing:-0.02em}
+.v-studio .vs-cap i{font-style:normal;font-size:6.2pt;color:var(--mute)}
+
+/* D. scene — 하나의 연출 장면: 공통 웜그레이 그라데이션 + 라벨 색 은은한 틴트, 보틀 누끼 + 바닥 알약 3~5알 */
+.v-scene{background:
+   radial-gradient(70% 38% at 50% 40%,var(--tint) 0%,transparent 70%),
+   linear-gradient(180deg,#F4F1EC 0%,#ECE6DF 58%,#E3DCD3 100%);overflow:hidden}
+.v-scene .sc-floor{position:absolute;left:0;right:0;top:146mm;bottom:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--tint2) 30%,rgba(120,105,90,.10) 100%)}
+.v-scene .sc-floor::before{content:"";position:absolute;left:0;right:0;top:0;height:0.4pt;background:linear-gradient(90deg,transparent,rgba(10,9,9,.08),transparent)}
+.v-scene .sc-bottle{position:absolute;top:46mm;height:112mm;z-index:2}
+.v-scene .sc-bottle img,.v-scene .sc-hero img{position:absolute;left:0;width:100%;height:100%;object-fit:contain}
+.v-scene .sc-b{top:0}
+.v-scene .sc-r{top:100%;transform:scaleY(-1);opacity:.16;filter:blur(.25mm);
+  -webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,1) 0%,rgba(0,0,0,0) 28%);mask-image:linear-gradient(0deg,rgba(0,0,0,1) 0%,rgba(0,0,0,0) 28%)}
+.v-scene .sc-shadow{position:absolute;left:24mm;width:56mm;top:155mm;height:6mm;z-index:1;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(40,30,20,.42) 0%,rgba(40,30,20,.16) 45%,transparent 72%);filter:blur(.8mm)}
+.v-scene .sc-shadow.sm{left:30mm;width:44mm;top:147mm}
+.v-scene .sc-hero{position:absolute;z-index:2}
+.v-scene .sc-p{position:absolute;z-index:3}
+.v-scene .sc-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 .5mm .5mm rgba(40,30,20,.18))}
+.v-scene .sc-p::after{content:"";position:absolute;left:4%;right:4%;bottom:-9%;height:24%;z-index:-1;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(40,30,20,.40),transparent 72%);filter:blur(.5mm)}
+.v-scene .sc-p.d2,.v-scene .sc-p.d4{filter:saturate(.9) brightness(1.02) blur(.12mm);z-index:1}
+.v-scene .sc-cap{position:absolute;left:0;right:0;bottom:9mm;text-align:center;font-size:6.4pt;letter-spacing:.06em;color:var(--mute);z-index:4}
+.v-scene.sc-photo .sc-ph{position:absolute;inset:0;background-size:cover;background-position:center 62%}
+.v-scene.sc-photo .sc-cap{color:var(--ink2)}
+/* duo: 보틀명 라벨 (보틀 사진 좌상단) */
+.v-duo .vd-name{position:absolute;left:10mm;top:19.6mm;right:10mm;z-index:2;display:flex;flex-direction:column;gap:1.6mm}
+.v-duo .vd-name span{font-size:8pt;font-weight:500;letter-spacing:.02em;color:rgba(10,9,9,.62)}
+.v-duo .vd-name b{font-size:17pt;font-weight:700;line-height:1.22;letter-spacing:-0.035em;color:#0A0909;word-break:keep-all}
+.v-duo .vd-name::after{content:"";display:block;width:9mm;height:0.8pt;margin-top:2.2mm;background:var(--orange)}
