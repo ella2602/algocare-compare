@@ -131,7 +131,7 @@ def render_table(rows, dense=False):
         if g:
             cur = g
         if cur.startswith("알고케어"):
-            kinds.append("algo-pre" if "출시 예정" in cur else "algo")
+            kinds.append("algo-pre" if "출시 예정" in cur else "algo-base" if "기존 라인업" in cur else "algo")
         elif cur.startswith("GS"):
             kinds.append("gs")
         else:
@@ -150,8 +150,8 @@ def render_table(rows, dense=False):
     for g, span, k in groups:
         label = g
         if k.startswith("algo"):
-            label = g.replace(" (출시 예정)", "").replace(" (미국 출시 예정)", "")
-            pre = "미국 출시 예정" if "미국" in g else ("출시 예정" if "출시 예정" in g else "")
+            label = g.replace(" (출시 예정)", "").replace(" (미국 출시 예정)", "").replace(" (기존 라인업)", "")
+            pre = "미국 출시 예정" if "미국" in g else ("출시 예정" if "출시 예정" in g else "기존 라인업" if "기존 라인업" in g else "")
             tag = f'<span class="tag">{pre}</span>' if pre else ""
             h.append(f'<th class="grp {k}" colspan="{span}">{html.escape(label)}{tag}</th>')
         else:
@@ -469,6 +469,7 @@ def table_page(b, rows, title_extra=""):
             f'<div class="tp-body">{render_table(rows, dense)}</div>'
             f'<div class="legend">'
             + ('<span class="lg algo-pre"></span>알고케어 출시 예정 ' if any("출시 예정" in g for g in rows[0]) else '') +
+            ('<span class="lg algo-base"></span>알고케어 기존 라인업 ' if any("기존 라인업" in g for g in rows[0]) else '') +
             f'<span class="lg pharma"></span>{PHARMA_LABEL}'
             f'</div>{footer()}</section>')
 
@@ -575,7 +576,16 @@ def closing():
             f'<h1>글로벌 프리미엄 원료로, 나에게 딱 맞춘 영양 설계<br><b>알고케어는 다릅니다.</b></h1><div class="pillars">{cards}</div></div>'
             f'<div class="cl-logo">{logo(True, 22)}</div></section>')
 
-CSS = (ROOT / "deck.css").read_text(encoding="utf-8") + (ROOT / "visual_options.css").read_text(encoding="utf-8") + ".hp .content .hero{margin-top:calc(1.15em + 7mm)}" + ".cmp td.pharma+td.pharma,.cmp th.pharma+th.pharma{border-left:0.35pt solid #E6E0D8}"
+CSS = (ROOT / "deck.css").read_text(encoding="utf-8") + (ROOT / "visual_options.css").read_text(encoding="utf-8") + ".hp .content .hero{margin-top:calc(1.15em + 7mm)}" + ".cmp td.pharma+td.pharma,.cmp th.pharma+th.pharma{border-left:0.35pt solid #E6E0D8}" + """
+/* 알고케어 기존 라인업 열: 프레스티지(다크)보다 한 단계 낮은 웜 톤 */
+th.grp.algo-base{background:#8A7B6E;color:#FEFEFE;border-top:1.2mm solid #D9B48F}
+th.grp.algo-base .tag{color:#FEFEFE;border-color:#FEFEFE}
+tr.prod th.algo-base{background:#9A8B7E;color:#FEFEFE;border-bottom-color:#D9B48F}
+td.algo-base{background:#F5EFE8;color:var(--ink)}
+td.algo-base.mute{color:#A9A39C}
+table.cmp tr.summary td.algo-base{background:#F8E6D5;color:var(--ink)}
+.lg.algo-base{background:#9A8B7E}
+"""
 
 pages = [cover(), lineup()]
 PAGE_OF = {}
