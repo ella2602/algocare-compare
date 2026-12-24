@@ -525,8 +525,8 @@ def cover():
     img = {"dark": "cover_dark", "pills": "cover_pills"}[COVER]
     return (f'<section class="page cover cv-{COVER}"><div class="cv-photo" style="background-image:url(img/{img}.jpg)"></div>'
             f'<div class="cv-top">{logo(COVER == "dark", 20)}<span>내부용 / 대외비 · 2026.12</span></div>'
-            f'<div class="cv-main"><div class="cv-kicker">ALGOCARE PREMIUM BOTTLE</div>'
-            f'<h1>알고케어 프리미엄 5종<br><b>보틀 품질 자료</b></h1>'
+            f'<div class="cv-main"><div class="cv-kicker">ALGOCARE PRESTIGE BOTTLE</div>'
+            f'<h1>알고케어 프레스티지<br><b>보틀 품질 자료</b></h1>'
             f'<div class="cv-rule"></div><div class="cv-meta">5 BOTTLES · 2026.12</div></div></section>')
 
 def lineup(appendix=None):
@@ -613,7 +613,7 @@ def lineup(appendix=None):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
             pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm">{toc_pill(b["photo"])}</div>')
         arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">5 BOTTLES</div></div>')
-    head = '<header class="tp-h"' + (' style="padding-left:102mm;position:relative"' if TOC == "arc" else "") + '><h2 style="font-size:22pt;margin-top:12mm">알고케어 프리미엄 보틀 5종</h2></header>'
+    head = '<header class="tp-h"' + (' style="padding-left:102mm;position:relative"' if TOC == "arc" else "") + '><h2 style="font-size:22pt;margin-top:12mm">알고케어 프레스티지 보틀</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
             f'<div class="tc-list">{items}</div>{footer()}</section>')
 
@@ -651,7 +651,7 @@ pages.append(closing())
 pages = [re.sub(r"\{\{PAGE:([\w-]+)\}\}", lambda m: f"{PAGE_OF[m.group(1)]:02d}", p) for p in pages]
 
 doc = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<title>알고케어 프리미엄 보틀 5종 품질 자료 (현대백화점 VIP)</title>
+<title>알고케어 프레스티지 보틀 품질 비교 자료 (현대백화점 VIP)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>{CSS}</style></head><body>{''.join(pages)}<script>
 function fit(box, el, lo, hi, unit){{ // el 글자 크기를 box 안에 들어가는 최대값으로
