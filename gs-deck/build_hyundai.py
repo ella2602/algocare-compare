@@ -208,6 +208,56 @@ BOTTLES = [
         ("B6 · 지용성 A · K는 보수적 설계", "지용성 비타민 A · K는 1일 영양성분 기준치의 40%로 안전성을 고려한 설계"),
       ],
       core="Quatrefolic® 활성형 엽산, Metazome™ 비타민C에 B군 및 비타민D 고함량을 더한 프리미엄 멀티"),
+ dict(key="eye-pre", no="02", en="EYE · PRESTIGE", table="2. 프레스티지 눈 건강", prerelease=True,
+      name="알고케어 프레스티지 아이케어", photo="lutein",
+      hero="Indena Mirtoselect® 빌베리와<br>아스타잔틴을 더한 프리미엄 눈 건강 보틀",
+      stats=[("24", "mg", "Lute-gen® 루테인 · 지아잔틴", 1.3), ("160", "mg", "Mirtoselect® 빌베리", 1.15), ("6", "mg", "아스타잔틴"), ("3", "가지", "기능성 함량 성분")],
+      points=[
+        ("황반 관리 + 눈 피로 관리", "루테인지아잔틴에 아스타잔틴 · 빌베리를 한 보틀에 담은 프레스티지 눈 케어 라인"),
+        ("Indena Mirtoselect® 빌베리 160mg", "다수의 인체시험을 보유한 이탈리아 Indena사의 고농축 Mirtoselect® 개별인정형 빌베리 배합"),
+        ("Lute-gen® 루테인 20 + 지아잔틴 4mg", "Lute-gen® 개별인정형 원료로 아스타잔틴 6mg, 빌베리 160mg과 함께 3가지를 기능성 함량으로 충분히 담음"),
+        ("눈 건강 시너지 부원료 9종", "결명자 · 구기자추출물 · 아로니아 · 블루베리 등 시너지 부원료 9종을 장용성 연질캡슐 한 알에 담음"),
+      ],
+      core="루테인 · 아스타잔틴 · 빌베리 3가지를 모두 기능성 함량으로 담은 눈 건강 보틀"),
+ # 초안(2026-12-24): 수치 확정 후 갱신 필요
+ dict(key="mag-pre", no="03", en="MAGNESIUM · PRESTIGE", table="3. 유기산 마그네슘", table_name="알고케어 시너지 마그네슘", prerelease=True,
+      name="알고케어 프레스티지 유기산 마그네슘", photo="mag", pill_tbd=True,
+      hero="젖산마그네슘 100%로 채운<br>마그네슘 200mg 유기산 마그네슘 정제", hero_fs="22pt",
+      stats=[("100", "%", "젖산마그네슘 (유기산 마그네슘)"), ("200", "mg", "1일 마그네슘 (기준치 63%)"), ("0", "%", "산화마그네슘")],
+      points=[
+        ("젖산마그네슘 100% 단일 원료", "산화마그네슘 등 다른 형태를 섞지 않고, 마그네슘 전량을 유기산 마그네슘인 젖산마그네슘(마그네슘 락테이트)으로 배합"),
+        ("1일 마그네슘 200mg", "시중 젖산마그네슘 정제(1일 125mg)의 1.6배 함량 || 프리벤트라 순수 젖산 마그네슘 125 기준"),
+        ("시중에 드문 젖산마그네슘 정제", "젖산마그네슘 제품은 대부분 액상 · 분말. 젖산마그네슘만 담은 건강기능식품 정제는 현재 시중에 1종만 확인 || 2026.12 자사 조사"),
+        ("흡수를 고려한 유기산 형태", "인체 연구에서 젖산마그네슘은 산화마그네슘보다 높은 생체이용률을 보임 || Firoz & Graber, 2001"),
+      ],
+      core="산화마그네슘 없이 젖산마그네슘 100%로, 1일 마그네슘 200mg을 정제에 담은 유기산 마그네슘"),
+ dict(key="omega", no="04", en="OMEGA-3", table="4. 오메가3",
+      name="알고케어 뉴트리션 장용성 초임계 rTG 오메가3", photo="omega", pillcap="rTG 소형 캡슐 377mg",
+      hero="글로벌 프리미엄 프랑스 Polaris사,<br>rTG 80% 고순도를 장용성 코팅 캡슐에",
+      stats=[("80", "%", "오메가3 농도"), ("Polaris", "", "프랑스 프리미엄 오메가3 원료사"), ("3 : 2", "", "EPA : DHA 함량 별도 관리")],
+      points=[
+        ("프랑스 Polaris 원료", "IFOS 5-Star 인증으로 순도·안전성·품질을 검증받은 프리미엄 오메가3 원료사", "polaris"),
+        ("오메가3 농도 80%로 최상급", "비교 제품군 중 가장 높은 농도"),
+        ("순도 높은 rTG 형태로, 맞춤 조절 용이", "1알 EPA+DHA 300mg. 2~3알로 식약처 기능성 용량(500·600·900mg)에 맞춰 섭취"),
+        ("장용성 코팅 · EPA:DHA 함량 별도 관리", "어취와 더부룩함을 줄인 장용성 코팅. EPA 180 : DHA 120mg으로 각각의 함량을 별도 관리(3:2)"),
+      ],
+      core="Polaris 원료 · 농도 80% · rTG · 장용성 코팅 · EPA:DHA 함량 별도 관리, 다섯 가지를 모두 갖춘 유일한 제품"),
+ dict(key="probio", no="05", en="PROBIOTICS", table="5. 프로바이오틱스",
+      name="알고케어 뉴트리션 프로바이오틱스", photo="probio", pillcap="장용 코팅 캡슐 200mg",
+      hero="일동바이오사이언스 국내 특허 균주 5종,<br>균체 4중 코팅(Q-Shield®)에 장용 코팅까지",
+      stats=[("500억 / 100억", "", "투입균수 / 보장균수", 1.15), ("5", "종", "특허 균주 IDCC", 0.55), ("4중 균체 코팅 + 장용 코팅 캡슐", "", "균체 + 캡슐 이중 보호", 1.75, 0.7)],
+      points=[
+        ("일동바이오사이언스 특허 균주 5종", "한국인 대상 임상 및 안전성 평가 보유", "ildong"),
+        ("보장균수 100억, 투입 500억", "투입 균수를 그대로 공개"),
+        ("균체 4중 코팅 + 장용 코팅", "위산을 지나 장까지 닿도록 이중 보호. 두 기술을 함께 갖춘 유일한 제품"),
+        ("캡슐 수로 균수 조절", "더 높은 균수가 필요한 사람은 영양설계 알고리즘에 따라 캡슐 수를 늘려 맞춤 조절"),
+      ],
+      core="특허 균주 · 투입 균수 공개 · 균체 4중 코팅과 장용 코팅, 세 가지를 모두 갖춘 유일한 제품"),
+]
+
+
+# PDF에서 뺀 보틀(2026-12-24). 다시 넣으려면 BOTTLES로 옮기고 표 제목 접두어를 맞추면 됨
+ARCHIVED = [
  dict(key="sleep-pre", no="02", en="SLEEP · PRESTIGE", table="2. 프레스티지 수면", prerelease=True,
       name="알고케어 프레스티지 수면 케어", photo="mela",
       hero="라임과피추출물에 테아닌·유단백가수분해물·가바를 더한<br>수면 올인원 보틀", hero_fs="21pt",
@@ -219,17 +269,6 @@ BOTTLES = [
         ("수면 시너지 부원료 9종 함유", "가바 50mg과 함께 레몬밤 · 타트체리 · 감태추출물 · 캐모마일 등 함유"),
       ],
       core="라임과피 · 유단백가수분해물 · 테아닌 3가지 기능성 원료를 한 보틀에 담은 수면 올인원"),
- dict(key="eye-pre", no="03", en="EYE · PRESTIGE", table="3. 프레스티지 눈 건강", prerelease=True,
-      name="알고케어 프레스티지 아이케어", photo="lutein",
-      hero="Indena Mirtoselect® 빌베리와<br>아스타잔틴을 더한 프리미엄 눈 건강 보틀",
-      stats=[("24", "mg", "Lute-gen® 루테인 · 지아잔틴", 1.3), ("160", "mg", "Mirtoselect® 빌베리", 1.15), ("6", "mg", "아스타잔틴"), ("3", "가지", "기능성 함량 성분")],
-      points=[
-        ("황반 관리 + 눈 피로 관리", "루테인지아잔틴에 아스타잔틴 · 빌베리를 한 보틀에 담은 프레스티지 눈 케어 라인"),
-        ("Indena Mirtoselect® 빌베리 160mg", "다수의 인체시험을 보유한 이탈리아 Indena사의 고농축 Mirtoselect® 개별인정형 빌베리 배합"),
-        ("Lute-gen® 루테인 20 + 지아잔틴 4mg", "Lute-gen® 개별인정형 원료로 아스타잔틴 6mg, 빌베리 160mg과 함께 3가지를 기능성 함량으로 충분히 담음"),
-        ("눈 건강 시너지 부원료 9종", "결명자 · 구기자추출물 · 아로니아 · 블루베리 등 시너지 부원료 9종을 장용성 연질캡슐 한 알에 담음"),
-      ],
-      core="루테인 · 아스타잔틴 · 빌베리 3가지를 모두 기능성 함량으로 담은 눈 건강 보틀"),
  dict(key="stress-pre", no="04", en="STRESS · PRESTIGE", table="4. 프레스티지 스트레스", prerelease=True,
       name="알고케어 프레스티지 스트레스 케어", photo="rhod",
       hero="Affron® 사프란에 홍경천·테아닌을 더한<br>프리미엄 스트레스 올인원 보틀",
@@ -359,8 +398,11 @@ def __real_pills(k):
     scale = ('<div class="rp-scale"><i></i><span>0</span><span>10mm</span></div>' if ok else "")
     return f'<div class="vd-real">{pills}{scale}<div class="vd-cap"><span>{"ACTUAL SIZE · 1:1" if ok else "DAILY SERVING"}</span><b>{cap}</b></div></div>'
 
+PILL_TBD = '<div class="vd-real"><div class="vd-cap"><b>1일 섭취 정 수 확정 중</b></div></div>'
+
 def photo_visual(b):
-    bt = f'background-image:url(img/prestige/{b["photo"]}_bottle.jpg)'
+    src = f'img/prestige/{b["photo"]}_bottle.jpg' if b.get("prerelease") else f'img/{b["photo"]}_bottle.jpg'
+    bt = f'background-image:url({src})'
     pl = f'background-image:url(img/{b["photo"]}_pill.jpg)'
     cap = html.escape(b.get("pillcap", ""))
     if VISUAL == "duo":      # A. 세로 2단: 보틀 + 알약 매크로 스트립, 같은 톤·같은 캡션 체계
@@ -373,7 +415,7 @@ def photo_visual(b):
         label = (f'<div class="vd-name"><span>{html.escape(brand)}</span>'
                  f'<b>{html.escape(prod).replace("프레스티지 ", "프레스티지<br>", 1)}</b></div>')
         return (f'<div class="visual v-duo"><div class="vd-top" style="{bt}">{label}</div>'
-                f'<div class="vd-bot">{real_pills(b["photo"])}</div></div>')
+                f'<div class="vd-bot">{PILL_TBD if b.get("pill_tbd") else real_pills(b["photo"])}</div></div>')
     if VISUAL == "lens":     # B. 보틀 전면 + 원형 매크로 렌즈, 리더 라인과 캡션으로 보틀에 연결
         return (f'<div class="visual v-lens" style="{bt}"><div class="vl-line"></div>'
                 f'<figure class="vl-fig"><div class="vl-lens" style="{pl}"></div>'
@@ -465,12 +507,16 @@ def table_page(b, rows, title_extra=""):
     ncols = len(rows[0])
     dense = ncols >= 7
     return (f'<section class="page tp"><header class="tp-h"><div class="eyebrow"><b>{b["no"]}</b><span>{b["en"]}</span><i>COMPARISON</i></div>'
-            f'<h2>{html.escape(b["name"])}{title_extra} <span>vs 비교 제품</span></h2></header>'
+            f'<h2>{html.escape(b.get("table_name", b["name"]))}{title_extra} <span>vs 비교 제품</span></h2></header>'
             f'<div class="tp-body">{render_table(rows, dense)}</div>'
             f'<div class="legend">'
             + ('<span class="lg algo-pre"></span>알고케어 출시 예정 ' if any("출시 예정" in g for g in rows[0]) else '') +
             ('<span class="lg algo-base"></span>알고케어 기존 라인업 ' if any("기존 라인업" in g for g in rows[0]) else '') +
+            ('<span class="lg algo"></span>알고케어 ' if rows[0][1] == "알고케어" else '') +
             f'<span class="lg pharma"></span>{PHARMA_LABEL}'
+            + ('<span class="lg-note">월 환산가는 판매처 판매가 기준(구매 단위에 따라 상이), 묶음 구매 시 더 낮아질 수 있음<br>'
+               '제조 베스트: 식약처 2025 건강기능식품 생산실적 상위 20개사(법인 기준) / 「-」 미표기 · 미확인 / 「없음」 해당 성분 없음</span>'
+               if any(x[0] == "제조" for x in rows) else '') +
             f'</div>{footer()}</section>')
 
 COVER = os.environ.get("COVER", "pills")   # dark: 오메가3·바나바 다크 연출컷 / pills: 알약 원형 배치(룩북)
@@ -478,10 +524,10 @@ COVER = os.environ.get("COVER", "pills")   # dark: 오메가3·바나바 다크 
 def cover():
     img = {"dark": "cover_dark", "pills": "cover_pills"}[COVER]
     return (f'<section class="page cover cv-{COVER}"><div class="cv-photo" style="background-image:url(img/{img}.jpg)"></div>'
-            f'<div class="cv-top">{logo(COVER == "dark", 20)}<span>내부용 / 대외비 · 2026.11</span></div>'
+            f'<div class="cv-top">{logo(COVER == "dark", 20)}<span>내부용 / 대외비 · 2026.12</span></div>'
             f'<div class="cv-main"><div class="cv-kicker">ALGOCARE PRESTIGE BOTTLE</div>'
             f'<h1>알고케어 프레스티지<br><b>보틀 품질 자료</b></h1>'
-            f'<div class="cv-rule"></div><div class="cv-meta">PRESTIGE LINE · 4 BOTTLES · 2026.11</div></div></section>')
+            f'<div class="cv-rule"></div><div class="cv-meta">5 BOTTLES · 2026.12</div></div></section>')
 
 def lineup(appendix=None):
     rows = []
@@ -508,7 +554,7 @@ def lineup(appendix=None):
 TOC = os.environ.get("TOC", "arc")
 TOC_CSS = """<style>
 .toc2 .tc-row{display:grid;grid-template-columns:30mm 12mm 1fr 62mm;align-items:center;border-bottom:0.4pt solid var(--line)}
-.toc2 .tc-list{position:absolute;left:14mm;right:14mm;top:44mm;bottom:20mm;display:grid;grid-template-rows:repeat(4,1fr)}
+.toc2 .tc-list{position:absolute;left:14mm;right:14mm;top:44mm;bottom:20mm;display:grid;grid-template-rows:repeat(5,1fr)}
 .toc2 .tc-pill{display:flex;align-items:center;justify-content:center;height:100%}
 .toc2 .tc-pill img{width:17mm;filter:drop-shadow(0 1.2mm 1.6mm rgba(0,0,0,.18))}
 .toc2 .tc-no{font-size:22pt;font-weight:700;color:var(--orange);letter-spacing:.02em}
@@ -531,18 +577,24 @@ TOC_CSS = """<style>
 .toc2 .arc-cap{position:absolute;left:14mm;top:13mm;font-size:6.6pt;letter-spacing:.22em;color:#7a7068;font-weight:600;line-height:1.9}.toc2 .arc-cap b{display:block;letter-spacing:.02em;font-weight:500;font-size:6.4pt}
 </style>"""
 
+def toc_pill(k):
+    if PILLSPEC[k][1] == "hard":
+        return ('<i style="display:block;width:15.9mm;height:5.8mm;border-radius:3mm;background:linear-gradient(180deg,#fff,#e9e6e1 70%,#d8d3cc);'
+                'filter:drop-shadow(0.9mm 0.35mm 0.35mm rgba(74,52,34,.42)) drop-shadow(1.8mm 0.8mm 1.4mm rgba(74,52,34,.16))"></i>')
+    return f'<img src="img/cut/{k}_pill11.png" style="width:{PILLSPEC[k][2]}mm">'
+
 def lineup(appendix=None):
     rows = []
     for i, b in enumerate(BOTTLES):
         hp = 2 + 2 * i
         sub = (f'<div class="tc-sub"><div><span>보틀 개요</span><i></i><b>p.{hp:02d}</b></div>'
                f'<div><span>퀄리티 비교표</span><i></i><b>p.{hp + 1:02d}</b></div></div>')
-        nm = (f'<div><div class="tc-nm">{html.escape(b["name"])}<em>출시 예정</em></div>'
+        nm = (f'<div><div class="tc-nm">{html.escape(b["name"])}{"<em>출시 예정</em>" if b.get("prerelease") else ""}</div>'
               f'<div class="tc-hero">{b["hero"].replace("<br>", " ")}</div></div>')
         pill = f'<div class="tc-pill"><img src="img/cut/{b["photo"]}_pill11.png"></div>'
         rows.append((pill if TOC == "list" else "") + f'<div class="tc-no">{b["no"]}</div>{nm}{sub}')
     import math as _m
-    _rowh = (210 - 44 - 20) / 4
+    _rowh = (210 - 44 - 20) / len(BOTTLES)
     _ys = [44 + _rowh * (i + .5) for i in range(len(rows))]
     _cy = (_ys[0] + _ys[-1]) / 2
     _xs = [_m.sqrt(72 * 72 - (y - _cy) ** 2) for y in _ys]
@@ -553,14 +605,14 @@ def lineup(appendix=None):
         # 반원: 중심 (0, 96.5mm), 반지름 66mm. 정제 4개를 반원 위에 배치
         import math
         # 목차 줄 중심 높이에 정제를 맞춤: 목록 top 33mm, bottom 22mm → 4행
-        rowh = (210 - 44 - 20) / 4
-        ys = [44 + rowh * (i + .5) for i in range(4)]
+        rowh = (210 - 44 - 20) / len(BOTTLES)
+        ys = [44 + rowh * (i + .5) for i in range(len(BOTTLES))]
         cy, R = (ys[0] + ys[-1]) / 2, 72
         pts = []
         for i, b in enumerate(BOTTLES):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
-            pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm"><img src="img/cut/{b["photo"]}_pill11.png" style="width:{PILLSPEC[b["photo"]][2]}mm"></div>')
-        arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">PRESTIGE LINE · 4 BOTTLES</div></div>')
+            pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm">{toc_pill(b["photo"])}</div>')
+        arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">5 BOTTLES</div></div>')
     head = '<header class="tp-h"' + (' style="padding-left:102mm;position:relative"' if TOC == "arc" else "") + '><h2 style="font-size:22pt;margin-top:12mm">알고케어 프레스티지 보틀</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
             f'<div class="tc-list">{items}</div>{footer()}</section>')
