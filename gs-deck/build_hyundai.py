@@ -528,7 +528,7 @@ def cover():
             f'<div class="cv-top">{logo(COVER == "dark", 20)}<span>내부용 / 대외비 · 2026.12</span></div>'
             f'<div class="cv-main"><div class="cv-kicker">ALGOCARE PRESTIGE BOTTLE</div>'
             f'<h1>알고케어 프레스티지<br><b>보틀 품질 자료</b></h1>'
-            f'<div class="cv-rule"></div><div class="cv-meta">5 BOTTLES · 2026.12</div></div></section>')
+            f'<div class="cv-rule"></div><div class="cv-meta">2026.12</div></div></section>')
 
 def lineup(appendix=None):
     rows = []
@@ -613,7 +613,7 @@ def lineup(appendix=None):
         for i, b in enumerate(BOTTLES):
             y = ys[i]; x = math.sqrt(R * R - (y - cy) ** 2)
             pts.append(f'<div class="ap" style="left:{x:.1f}mm;top:{y:.1f}mm">{toc_pill(b["photo"])}</div>')
-        arc = ('<div class="arcbox">' + "".join(pts) + '<div class="arc-cap">5 BOTTLES</div></div>')
+        arc = ('<div class="arcbox">' + "".join(pts) + '</div>')
     head = '<header class="tp-h"' + (' style="padding-left:102mm;position:relative"' if TOC == "arc" else "") + '><h2 style="font-size:22pt;margin-top:12mm">알고케어 프레스티지 보틀</h2></header>'
     return (f'{TOC_CSS}<section class="page lineup toc2{" arc" if TOC == "arc" else ""}">{arc}{head}'
             f'<div class="tc-list">{items}</div>{footer()}</section>')
