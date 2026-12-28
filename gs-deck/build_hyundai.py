@@ -398,7 +398,7 @@ def __real_pills(k):
     scale = ('<div class="rp-scale"><i></i><span>0</span><span>10mm</span></div>' if ok else "")
     return f'<div class="vd-real">{pills}{scale}<div class="vd-cap"><span>{"ACTUAL SIZE · 1:1" if ok else "DAILY SERVING"}</span><b>{cap}</b></div></div>'
 
-PILL_TBD = '<div class="vd-real"><div class="vd-cap"><b>1일 섭취 정 수 확정 중</b></div></div>'
+PILL_TBD = ""
 
 def photo_visual(b):
     src = f'img/prestige/{b["photo"]}_bottle.jpg' if b.get("prerelease") else f'img/{b["photo"]}_bottle.jpg'
